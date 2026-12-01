@@ -38,6 +38,13 @@ Une page de liens atteinte par un lien court s’affiche directement, sans secon
 
 Les fichiers marqués « partagé » doivent rester identiques à ceux du dépôt `manage`.
 
+## Identité graphique
+
+- **Logo** : le repère d’un QR code (carré outremer) dont le centre rose s’échappe : le code imprimé reste, sa destination change. `icons/logo.svg` s’éclaircit automatiquement en mode sombre ; `icons/favicon.svg` et les PNG utilisent la version sur pastille outremer.
+- **Couleurs** : outremer `#2b2fd1` (marque, clics), rose `#ff4f8b` (scans, destination active), encre `#17183b`, papier `#f4f5fb`. Variante sombre dans les variables CSS.
+- **Typographie** : Archivo (Google Fonts), chasse normale pour le texte, chasse large (`font-stretch: 125%`) pour les titres ; IBM Plex Mono pour les codes courts.
+- **Mobile first** : styles de base pour le téléphone, `min-width` pour l’ordinateur. Navigation par onglets en bas d’écran, cibles tactiles de 44 px, champs en 16 px (pas de zoom iOS), fenêtres plein écran avec l’action principale sous le pouce.
+
 ## Réglages
 
 - `window.READER_BASE` (en tête de `index.html` et `404.html`) vaut `"/-/"`. Mettez `"/"` si un domaine personnalisé pointe directement sur ce dépôt.

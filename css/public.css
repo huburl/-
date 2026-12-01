@@ -1,36 +1,37 @@
-/* Lecteur URLHub : vues de redirection, mot de passe, consentement, accueil et erreurs. */
+/* Lecteur URLHub : vues de redirection, mot de passe, consentement, accueil et erreurs.
+   Même palette que le gestionnaire : encre outremer, rose fluo, papier bleuté ; Archivo. */
 :root {
   color-scheme: light dark;
-  --paper: #eef1f4; --surface: #fff; --ink: #1b2430; --ink-2: #5b6573; --line: #d5dbe3;
-  --link: #1f4fe0; --link-ink: #fff; --danger: #c2352b;
-  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --paper: #f4f5fb; --surface: #fff; --ink: #17183b; --ink-2: #5c5f80; --line: #d9dbec;
+  --link: #2b2fd1; --link-ink: #fff; --rose: #ff4f8b; --danger: #c62f2f;
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #121821; --surface: #1a222d; --ink: #e6eaf0; --ink-2: #9aa5b3; --line: #2d3846; --link: #7194ff; --link-ink: #0d1530; --danger: #f07167; }
+  :root { --paper: #0f1030; --surface: #181a42; --ink: #ecedff; --ink-2: #a3a6d6; --line: #2e3170; --link: #8e93ff; --link-ink: #0f1030; --danger: #ff7b72; }
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
 [hidden] { display: none !important; }
 .state { min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 0.8rem; padding: 1.5rem; text-align: center; }
-.state h1 { font-size: 1.5rem; margin: 0; }
+.state h1 { font-size: 1.6rem; font-weight: 800; font-stretch: 125%; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
 .state p { margin: 0; color: var(--ink-2); max-width: 40ch; }
-.card { width: min(420px, calc(100vw - 2rem)); background: var(--surface); border-radius: 14px; padding: 1.6rem; box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 12px 32px -14px rgb(0 0 0 / 30%); display: grid; gap: 0.9rem; text-align: left; }
-.card h1 { font-size: 1.3rem; }
+.card { width: min(440px, calc(100vw - 2rem)); background: var(--surface); border-radius: 18px; border-top: 6px solid var(--link); padding: 1.6rem; box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 12px 32px -14px rgb(0 0 0 / 30%); display: grid; gap: 0.9rem; text-align: left; }
+.card h1 { font-size: 1.35rem; }
 .host { font-family: var(--mono); font-size: 1.15rem; font-weight: 600; color: var(--link); overflow-wrap: anywhere; }
 .url { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-2); overflow-wrap: anywhere; max-height: 5.5em; overflow: hidden; }
-.note { padding: 0.75rem 0.9rem; border-left: 3px solid var(--link); background: color-mix(in srgb, var(--link) 8%, transparent); border-radius: 0 8px 8px 0; white-space: pre-line; overflow-wrap: anywhere; }
+.note { padding: 0.75rem 0.9rem; border-left: 4px solid var(--rose); background: color-mix(in srgb, var(--link) 8%, transparent); border-radius: 0 8px 8px 0; white-space: pre-line; overflow-wrap: anywhere; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; margin-top: 0.4rem; }
 button, input { font: inherit; color: inherit; }
-.btn { min-height: 44px; padding: 0 1.1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; cursor: pointer; }
+.btn { min-height: 46px; padding: 0 1.2rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; cursor: pointer; }
 .btn-primary { background: var(--link); border-color: var(--link); color: var(--link-ink); }
 .btn:disabled { opacity: .6; cursor: default; }
-input[type=password] { width: 100%; min-height: 46px; padding: 0.5rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+input[type=password] { width: 100%; min-height: 48px; padding: 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 input:focus, .btn:focus-visible { outline: none; border-color: var(--link); box-shadow: 0 0 0 3px color-mix(in srgb, var(--link) 35%, transparent); }
 .error { color: var(--danger); min-height: 1.4em; margin: 0; font-size: 0.9rem; }
 .brandline { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink-2); font-size: 0.85rem; text-decoration: none; }
-.spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--link); animation: spin .8s linear infinite; }
+.spinner { width: 30px; height: 30px; border-radius: 8px; border: 4px solid var(--link); border-top-color: var(--rose); animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.5s; } }
 
@@ -44,3 +45,26 @@ input:focus, .btn:focus-visible { outline: none; border-color: var(--link); box-
 a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
 a.btn-primary { color: var(--link-ink); }
 #view-home img { margin-bottom: 0.2rem; }
+
+/* Accueil du lecteur : aplat outremer, comme la page d'accueil du gestionnaire */
+.state-home { background: #2b2fd1; color: #fff; }
+.state-home h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); color: #fff; }
+.state-home p { color: rgb(255 255 255 / 80%); }
+.state-home img { border-radius: 16px; box-shadow: 0 0 0 3px rgb(255 255 255 / 25%); }
+.state-home .btn-primary { background: #fff; border-color: #fff; color: #17183b; margin-top: 0.6rem; }
+.state-home .btn-primary:hover, .state-home .btn-primary:focus-visible { box-shadow: 0 0 0 4px #ff4f8b; border-color: #fff; }
+a.btn-primary.btn-link { color: #17183b; }
+@media (prefers-color-scheme: dark) { .state-home { background: #2327b4; } }
+
+/* Mobile first : actions empilées et pleine largeur, côte à côte à partir de 480 px */
+.state { padding: calc(1.5rem + env(safe-area-inset-top, 0)) 1rem calc(1.5rem + env(safe-area-inset-bottom, 0)); }
+.card { padding: 1.4rem 1.2rem; }
+.card .actions { display: grid; grid-template-columns: 1fr; }
+.card .actions .btn { min-height: 50px; }
+input[type=password] { font-size: 16px; }
+.remember { min-height: 44px; }
+@media (min-width: 480px) {
+  .card { padding: 1.6rem; }
+  .card .actions { display: flex; }
+  .card .actions .btn { min-height: 46px; }
+}
