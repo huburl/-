@@ -20,6 +20,8 @@ GitHub Pages renvoie `404.html` pour toute adresse inconnue **sans changer l’a
 
 Une page de liens atteinte par un lien court s’affiche directement, sans second chargement.
 
+**Fragment conservé** : à la redirection, le fragment du lien court (`/-/CODE#…`) est recopié sur la destination, comme le ferait une redirection HTTP. C’est ce qui permet à huburl/one de partager `/-/CODE#k=CLÉ` : la clé de déchiffrement n’est jamais enregistrée dans Firestore ni envoyée au serveur.
+
 **Après toute modification de `index.html`, recopiez-le en `404.html`.**
 
 ## Structure

@@ -227,7 +227,7 @@ async function openLink(code) {
     }
     // Page de liens : affichée directement ici, sans nouvelle redirection
     if (t.bioId) openBio({ id: t.bioId });
-    else location.replace(t.destination);
+    else location.replace(withFragment(t.destination));
   }
 
   function showInterstitial(t) {
@@ -277,6 +277,17 @@ async function openLink(code) {
   }
 
   proceed({ destination: link.destination || null, bioId: link.bioId || null });
+}
+
+/**
+ * Recopie le fragment du lien court (« #… ») sur la destination, comme le ferait une redirection
+ * HTTP. Indispensable pour huburl/one : la clé de déchiffrement d'un secret voyage uniquement dans
+ * ce fragment (-/CODE#k=CLÉ), jamais dans Firestore ni vers le serveur.
+ */
+function withFragment(destination) {
+  const hash = location.hash;
+  if (!hash || hash === "#" || String(destination).includes("#")) return destination;
+  return destination + hash;
 }
 
 /**
